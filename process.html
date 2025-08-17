@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraAthletics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for card flip animation and aesthetics */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('backgroun.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Creates a parallax effect on scroll */
+        }
+        .game-container {
+            background: transparent;
+            
+        }
+        .card {
+            transition: transform 0.8s ease-in-out;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .card-left {
+            transform: rotateY(15deg) rotateZ(-5deg);
+        }
+        .card-center {
+            transform: rotateY(0deg) rotateZ(0deg);
+        }
+        .card-right {
+            transform: rotateY(-15deg) rotateZ(5deg);
+        }
+        .card.flipped {
+            transform: rotateY(180deg);
+            pointer-events: none; /* Disable clicks on a flipped card */
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.5rem; /* Equivalent to Tailwind's rounded-xl */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .card-front {
+            background: linear-gradient(180deg, #000000, #ff0000);
+            border: 3px solid rgb(0, 0, 0);
+        }
+        .card-back {
+            background-color: #f0f0f0;
+            color: #333;
+            transform: rotateY(180deg);
+            border: 3px solid #ccc;
+            justify-content: center;
+        
+        }
+        .fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}        
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col items-center">
+
+    <!-- Header with Logo and Navigation -->
+    <header class="w-full flex items-center justify-between p-4 bg-gray-800 shadow-lg bg-opacity-10">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2">
+            <img src="logo.png" alt="AuraAthletics Logo" class="h-12 w-12 rounded-full shadow-lg p-2" />
+            <span class="text-2xl font-bold">AuraAthletics</span>
+        </a>
+        
+        <!-- Navigation (for a full website) -->
+        <nav class="hidden md:flex space-x-4">
+            <a href="home.html" class="hover:text-purple-400 transition-colors">Home</a>
+            <a href="about.html" class="hover:text-purple-400 transition-colors">Classes</a>
+            <a href="#" class="hover:text-purple-400 transition-colors">About</a>
+            <a href="#" class="hover:text-purple-400 transition-colors">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex flex-col items-center justify-center w-full max-w-6xl p-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-center mb-12 mt-8 text-white tracking-wider">
+            Welcome to the Fitness HUB
+        </h1>
+        
+        <div class="game-container w-full flex flex-col items-center py-10 px-4 md:px-0 rounded-2xl shadow-xl">
+            <div class="header-banner bg-red-600 text-white text-center text-xl md:text-2xl font-bold py-3 px-6 rounded-t-2xl w-full">
+                <p>CHOOSE YOUR CATEGORY</p>
+            </div>
+            
+            <div class="flex justify-around items-center w-full mt-10 md:mt-20 px-4">
+                <!-- Card 1 (Left) -->
+                <div class="card card-left w-36 h-48 md:w-48 md:h-64 rounded-xl shadow-lg transform hover:scale-105 transition-transform" onclick="flipCard(this)" data-url="beginnerhomepage.html">
+                    <div class="card-face card-front flex flex-col items-center justify-around p-4">
+                        <p class="text-white font-bold text-lg md:text-xl tracking-widest">BEGINNER</p>
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-white-400 rounded-full flex items-center justify-center shadow-inner">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gray-300 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="card-face card-back flex flex-col items-center justify-center p-4">
+                        <p class="card-back-content text-gray-800 text-center text-lg md:text-xl font-bold">STRENGTH</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Center) -->
+                <div class="card card-center w-36 h-48 md:w-48 md:h-64 rounded-xl shadow-lg transform hover:scale-105 transition-transform" onclick="flipCard(this)" data-url="intermediatehome.html">
+                    <div class="card-face card-front flex flex-col items-center justify-around p-4">
+                        <p class="text-white font-bold text-lg md:text-xl tracking-widest">INTERMEDIATE</p>
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-white-400 rounded-full flex items-center justify-center shadow-inner">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gray-300 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="card-face card-back flex flex-col items-center justify-center p-4">
+                        <p class="card-back-content text-gray-800 text-center text-lg md:text-xl font-bold">ENDURANCE</p>
+                    </div>
+                </div>
+                
+                <!-- Card 3 (Right) -->
+                <div class="card card-right w-36 h-48 md:w-48 md:h-64 rounded-xl shadow-lg transform hover:scale-105 transition-transform" onclick="flipCard(this)" data-url="advanced.html">
+                    <div class="card-face card-front flex flex-col items-center justify-around p-4">
+                        <p class="text-white font-bold text-lg md:text-xl tracking-widest">ADVANCED</p>
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-white-400 rounded-full flex items-center justify-center shadow-inner">
+                            <div class="w-16 h-16 md:w-24 md:h-24 bg-gray-300 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="card-face card-back flex flex-col items-center justify-center p-4">
+                        <p class="card-back-content text-gray-800 text-center text-lg md:text-xl font-bold">MOBILITY</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New section to add scrollable content -->
+        <section class="w-full max-w-6xl p-8 mt-16 bg-gray-800 bg-opacity-70 rounded-2xl shadow-xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">About AuraAthletics</h2>
+            <p class="text-lg text-center leading-relaxed max-w-3xl mx-auto">
+                Our unique value lies in the fusion of personalized coaching and a supportive, results-driven community. We don't just offer equipment; we provide a clear roadmap to your fitness goals, with expert trainers who design and adapt a plan specifically for you. We are dedicated to creating an empowering environment where every member feels supported and motivated, ensuring that your journey with us leads to lasting success.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center p-4 mt-8 bg-gray-800 shadow-inner bg-opacity-70">
+        <p>&copy; 2025 AuraAthletics. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for card flip animation -->
+    <script>
+        function flipCard(cardElement) {
+            // Check if the card is already flipped
+            if (cardElement.classList.contains('flipped')) {
+                return;
+            }
+
+            // Flip the selected card and disable other cards
+            document.querySelectorAll('.card').forEach(card => {
+                if (card !== cardElement) {
+                    card.classList.remove('flipped');
+                    card.style.pointerEvents = 'none'; // Disable pointer events on unselected cards
+                }
+            });
+
+            cardElement.classList.add('flipped');
+
+            // Wait for the flip animation to complete (0.8s) before navigating
+            setTimeout(() => {
+                const url = cardElement.getAttribute('data-url');
+                if (url) {
+                    window.location.href = url;
+                }
+            }, 1000); // 1000ms delay to ensure animation finishes
+        }
+        function flipCard(cardElement) {
+    // Check if the card is already flipped
+    if (cardElement.classList.contains('flipped')) {
+        return;
+    }
+
+    // Flip the selected card and disable other cards
+    document.querySelectorAll('.card').forEach(card => {
+        if (card !== cardElement) {
+            card.classList.remove('flipped');
+            card.style.pointerEvents = 'none'; // Disable pointer events on unselected cards
+        }
+    });
+
+    cardElement.classList.add('flipped');
+
+    // Add the fade-out class to the body after a short delay
+    setTimeout(() => {
+        document.body.classList.add('fade-out');
+    }, 500); // Wait for the flip animation to begin
+
+    // Wait for the fade-out transition to complete before navigating
+    setTimeout(() => {
+        const url = cardElement.getAttribute('data-url');
+        if (url) {
+            window.location.href = url;
+        }
+    }, 1000); // 1000ms delay to ensure the fade-out completes
+}
+    </script>
+</body>
+</html>
